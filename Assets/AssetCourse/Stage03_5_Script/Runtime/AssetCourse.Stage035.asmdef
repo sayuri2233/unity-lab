@@ -1,0 +1,5 @@
+{
+    "name": "AssetCourse.Stage035",
+    "rootNamespace": "AssetCourse.Stage035",
+    "references": ["AssetCourse.Stage035.Rewards"]
+}
