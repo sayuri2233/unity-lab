@@ -15,9 +15,11 @@ namespace AssetCourse.Stage04.Editor
         [SerializeField] int[] m_ContentGuesses = new int[Stage04Lab.ContentQuiz.Length];
         [SerializeField] int[] m_UpdateGuesses = new int[Stage04Lab.UpdateQuiz.Length];
         [SerializeField] BundleSet m_First, m_PlanSet;
+        [SerializeField] bool m_SkinWasMissing;
+        [SerializeField] string m_SkinCompare;
         [SerializeField] bool m_HasFirst, m_HasPlanSet, m_ShowContents;
         readonly int[] m_UpdateActual = new int[Stage04Lab.UpdateQuiz.Length];
-        readonly LabResult?[] m_Results = new LabResult?[8];
+        readonly LabResult?[] m_Results = new LabResult?[9];
         (string name, long size, double openMs)[] m_Compression;
         Vector2 m_Scroll;
 
@@ -57,7 +59,35 @@ namespace AssetCourse.Stage04.Editor
                     EditorGUILayout.LabelField((value <= limit ? "✓ " : "✗ ") + label,
                         isSize ? $"{Stage04Lab.Kb(value)}（目标 {Stage04Lab.Kb(limit)} 以内）" : $"{value}（目标不超过 {limit}）");
             LabGui.Result(m_Results[7]);
+
+            DrawSkin();
             EditorGUILayout.EndScrollView();
+        }
+
+        void DrawSkin()
+        {
+            LabGui.Section("实验 8  事故：改了程序集名", "程序员把 AssetCourse.Stage04.Skin.asmdef 里的 name 改了，工程里一切正常，玩家手上的旧包却出了问题。");
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("1. 打出“旧包”"))
+                    Later(() => { Stage04Lab.BuildSkin(); m_SkinWasMissing = false; m_SkinCompare = null; });
+                if (GUILayout.Button("2. 找到 asmdef"))
+                    EditorGUIUtility.PingObject(AssetDatabase.LoadMainAssetAtPath(Stage04Lab.SkinAsmdef));
+                using (new EditorGUI.DisabledScope(!Stage04Lab.HasSkinBundle))
+                    if (GUILayout.Button("3. 加载旧包比较"))
+                        Later(() =>
+                        {
+                            var (project, bundle) = Stage04Lab.CompareSkin();
+                            m_SkinWasMissing |= bundle == null;
+                            m_SkinCompare = $"工程里的 prefab：{project ?? "脚本丢失"}\n旧包里的 prefab：{bundle ?? "脚本丢失"}";
+                        });
+            }
+
+            if (!string.IsNullOrEmpty(m_SkinCompare))
+                EditorGUILayout.HelpBox(m_SkinCompare, MessageType.None);
+            if (GUILayout.Button("4. 修好之后检查"))
+                Later(() => m_Results[8] = Stage04Lab.CheckSkin(m_SkinWasMissing));
+            LabGui.Result(m_Results[8]);
         }
 
         void OnDisable() => Stage04Lab.ClearShown();

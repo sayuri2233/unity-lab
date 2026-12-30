@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using AssetCourse.Common.Editor;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -10,6 +11,7 @@ using Object = UnityEngine.Object;
 namespace AssetCourse.Stage04.Editor
 {
     /// <summary>各实验的打包和检查。不弹窗，方便自动化验证。</summary>
+    [NoAutoStaticsCleanup] // 固定的路径与题目，不会变化
     public static class Stage04Lab
     {
         public const string Root = "Assets/AssetCourse/Stage04_AssetBundle";
@@ -276,6 +278,47 @@ namespace AssetCourse.Stage04.Editor
             }
 
             return Pass("三种方案的推算结果都和真实打包一致。");
+        }
+
+        // ---------- 实验 8：改了程序集名 ----------
+
+        public const string SkinAsmdef = Root + "/Runtime/Skin/AssetCourse.Stage04.Skin.asmdef";
+        const string k_SkinBundle = BundleTool.OutputRoot + "/OldSkin/skin";
+
+        public static bool HasSkinBundle => File.Exists(k_SkinBundle);
+        public static BundleSet BuildSkin() => BundleTool.Build("OldSkin", new[] { BundleTool.Bundle("skin", W("Skin.prefab")) });
+
+        /// <summary>比较工程里的 prefab 和旧包里的同一个 prefab，看脚本还在不在。</summary>
+        public static (string project, string bundle) CompareSkin()
+        {
+            var project = SkinOf(AssetDatabase.LoadAssetAtPath<GameObject>(W("Skin.prefab")));
+            AssetBundle.UnloadAllAssetBundles(true);
+            var bundle = AssetBundle.LoadFromFile(k_SkinBundle);
+            var old = SkinOf(bundle.LoadAsset<GameObject>("Skin"));
+            bundle.Unload(true);
+            return (project, old);
+        }
+
+        // 这里没有引用 Skin 程序集，所以改名不会让课程代码编译失败；组件丢失时取到的是 null。
+        static string SkinOf(GameObject prefab)
+        {
+            var component = prefab.GetComponents<MonoBehaviour>().FirstOrDefault();
+            return component == null
+                ? null
+                : $"{component.GetType().Name}（在 {component.GetType().Assembly.GetName().Name} 里），skinName = {new SerializedObject(component).FindProperty("skinName").stringValue}";
+        }
+
+        /// <param name="seenMissing">是否已经看到过脚本丢失</param>
+        public static LabResult CheckSkin(bool seenMissing)
+        {
+            if (!HasSkinBundle)
+                return Fail("先点第一步，打出“旧包”。");
+            var (_, bundle) = CompareSkin();
+            if (bundle == null)
+                return Fail("旧包里的脚本还是丢失的。玩家手上的旧包改不了，能改的只有工程。");
+            return seenMissing
+                ? Pass("旧包恢复正常了。上线之后，不要改程序集名、命名空间和类名。")
+                : Fail("还没有制造出事故：先改程序集名，再点“加载旧包比较”。");
         }
     }
 }
