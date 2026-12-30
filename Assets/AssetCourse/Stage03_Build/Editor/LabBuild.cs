@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
@@ -138,6 +139,7 @@ namespace AssetCourse.Stage03.Editor
     }
 
     /// <summary>记录本阶段的 shader 有哪些 variant 真的进了包。</summary>
+    [NoAutoStaticsCleanup] // 每次打包前由 LabBuild 清空
     class VariantRecorder : IPreprocessShaders
     {
         public static readonly HashSet<string> Variants = new();

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using AssetCourse.Common.Editor;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
@@ -11,6 +12,7 @@ using Object = UnityEngine.Object;
 namespace AssetCourse.Stage02.Editor
 {
     /// <summary>制造事故和检查。不弹窗，方便自动化验证。</summary>
+    [NoAutoStaticsCleanup] // 固定路径，不会变化
     public static class Stage02Lab
     {
         public static readonly CourseWorkspace Space = new("Assets/AssetCourse/Stage02_Import", "Stage02.unity");

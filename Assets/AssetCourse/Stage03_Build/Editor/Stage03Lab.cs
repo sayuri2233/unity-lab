@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using AssetCourse.Common.Editor;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
@@ -9,6 +10,7 @@ using UnityEngine;
 namespace AssetCourse.Stage03.Editor
 {
     /// <summary>各实验的检查。不弹窗，方便自动化验证。</summary>
+    [NoAutoStaticsCleanup] // 固定的路径与题目，不会变化
     public static class Stage03Lab
     {
         public static readonly CourseWorkspace Space = new("Assets/AssetCourse/Stage03_Build", "Quiz.unity");

@@ -13,7 +13,6 @@ namespace AssetCourse.Stage03
         void Start()
         {
             IReward gold = new GoldReward();
-            IReward gem = new GemReward();
 
             m_Text = "直接创建： " + gold.Describe() + "\n反射创建： " + CreateByName(configuredReward);
             Debug.Log(m_Text);
