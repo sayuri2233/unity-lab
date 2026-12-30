@@ -17,6 +17,12 @@
       },
       "hash": "e73e87feeb53013995d9c63f0227fc70765daaf8"
     },
+    "com.kakori.shader-bridge": {
+      "version": "file:com.kakori.shader-bridge",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "com.unity.burst": {
       "version": "2.0.0",
       "depth": 2,

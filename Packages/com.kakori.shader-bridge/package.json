@@ -1,0 +1,7 @@
+{
+  "name": "com.kakori.shader-bridge",
+  "version": "0.3.0",
+  "displayName": "Kakori Shader Bridge",
+  "description": "把 shader 编译结果交给 VS Code 扩展 Kakori Shader Tools for Unity。仅在 Editor 中运行，不进入构建。",
+  "unity": "2022.3"
+}

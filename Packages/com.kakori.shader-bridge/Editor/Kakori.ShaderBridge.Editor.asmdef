@@ -1,0 +1,5 @@
+{
+    "name": "Kakori.ShaderBridge.Editor",
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false
+}
