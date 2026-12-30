@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255b0047260b22d418ca1262c9d12fa9, type: 3}
+  m_Name: BundlePlan
+  m_EditorClassIdentifier: AssetCourse.Stage04::AssetCourse.Stage04.BundlePlan
+  entries:
+  - asset: {fileID: 3226742383643134811, guid: 2653856e449bb4c4aaf1e30cbc97ae67, type: 3}
+    bundle: knight
+  - asset: {fileID: 33680694433649028, guid: 2f43d9fadf22652418c271f2cb6155d1, type: 3}
+    bundle: mage
+  - asset: {fileID: 8437600111596302776, guid: b634494c6a07c31499d2d9acc003582c, type: 3}
+    bundle: archer
+  - asset: {fileID: 5728171339820291522, guid: 84b67da72c64e5141b17f064a9291fce, type: 3}
+    bundle: shop
+  - asset: {fileID: 2100000, guid: 9b06e8bef934a514791923d18027c088, type: 2}
+    bundle: 
+  - asset: {fileID: 2100000, guid: 8081cc46f1274ee4e8f8cafc3f1e17bd, type: 2}
+    bundle: 
+  - asset: {fileID: 2100000, guid: 67bb16e75fd66ac44b020ac0c46654aa, type: 2}
+    bundle: 
+  - asset: {fileID: 2100000, guid: dce74a7947cbb554a8854a39b05a1d01, type: 2}
+    bundle: 
+  - asset: {fileID: 2800000, guid: 7de51a9f224465149b669e708638f028, type: 3}
+    bundle: 
+  - asset: {fileID: 2800000, guid: 44608076ba1611b4088c6400e44c8b5b, type: 3}
+    bundle: 
+  - asset: {fileID: 2800000, guid: 78a5cae6cafd6d64b8eddfb610863eb9, type: 3}
+    bundle: 
+  - asset: {fileID: 2800000, guid: 6dc71abe1df391141aede630a7432c34, type: 3}
+    bundle: 
+  - asset: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+    bundle: 
+  - asset: {fileID: 4800000, guid: 650dd9526735d5b46b79224bc6e94025, type: 3}
+    bundle: 

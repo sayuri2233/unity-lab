@@ -1,0 +1,6 @@
+{
+    "name": "AssetCourse.Stage03.Editor",
+    "rootNamespace": "AssetCourse.Stage03.Editor",
+    "references": ["AssetCourse.Common.Editor", "AssetCourse.Stage03"],
+    "includePlatforms": ["Editor"]
+}

@@ -1,0 +1,5 @@
+{
+    "name": "AssetCourse.Common.Editor",
+    "rootNamespace": "AssetCourse.Common.Editor",
+    "includePlatforms": ["Editor"]
+}

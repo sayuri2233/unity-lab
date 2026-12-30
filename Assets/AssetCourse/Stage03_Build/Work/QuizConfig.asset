@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951b4b0754b04274e9f870210241a6d3, type: 3}
+  m_Name: QuizConfig
+  m_EditorClassIdentifier: AssetCourse.Stage03::AssetCourse.Stage03.QuizConfig
+  picture: {fileID: 2800000, guid: d82bfb31c14a89144aa7fa5ec9683370, type: 3}
